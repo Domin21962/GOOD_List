@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Main Page</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #fafafa;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    h1 {
+      color: #00796b;
+      text-align: center;
+      margin-top: 50px;
+    }
+
+    /* Hamburger button always visible */
+    #menuBtn {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      font-size: 24px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      z-index: 1200;
+    }
+
+    /* Sidebar styling */
+    #sidebar {
+      height: 100%;
+      width: 0;
+      position: fixed;
+      top: 0;
+      left: 0;
+      background-color: #004d40;
+      overflow-x: hidden;
+      transition: 0.3s;
+      padding-top: 60px;
+      z-index: 1100;
+    }
+
+    #sidebar button {
+      display: block;
+      padding: 15px 25px;
+      font-size: 16px;
+      color: white;
+      background: none;
+      border: none;
+      text-align: left;
+      width: 100%;
+      cursor: pointer;
+      border-bottom: 1px solid #00796b;
+    }
+
+    #sidebar button:hover {
+      background-color: #00695c;
+    }
+
+    /* Logout button stays bottom right */
+    #logoutBtn {
+      position: absolute;
+      bottom: 20px;
+      right: 20px;
+      padding: 10px 20px;
+      font-size: 16px;
+      border: none;
+      border-radius: 8px;
+      background: #007b14;
+      color: white;
+      cursor: pointer;
+    }
+
+    #logoutBtn:hover {
+      background: #14401b;
+    }
+
+    /* Profile panel */
+    #profilePanel {
+      display: none;
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 300px;
+      background-color: #ffffff;
+      border: 2px solid #00796b;
+      border-radius: 10px;
+      padding: 20px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+      z-index: 1200;
+    }
+
+    #profilePanel h2 {
+      margin-top: 0;
+    }
+
+    #closeProfile {
+      float: right;
+      cursor: pointer;
+      color: red;
+      font-weight: bold;
+    }
+
+    ul {
+      padding-left: 20px;
+    }
+    .feed-item {
+  background: #ffffff;
+  border-radius: 10px;
+  padding: 15px 20px;
+  margin: 15px 0;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  transition: transform 0.2s;
+}
+
+.feed-item:hover {
+  transform: scale(1.02);
+}
+
+.feed-item h3 {
+  margin: 0 0 5px 0;
+  color: #004d40;
+}
+
+.feed-item p {
+  margin: 5px 0;
+  color: #333;
+}
+#profilePanel {
+  display: none;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 350px;
+  background-color: #fff;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+  z-index: 1200;
+  overflow: hidden;
+  font-family: Arial, sans-serif;
+}
+
+/* Profile Header */
+#profileHeader {
+  background-color: #00796b;
+  color: white;
+  text-align: center;
+  padding: 20px;
+  position: relative;
+}
+
+#profileHeader img {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  border: 3px solid white;
+  margin-bottom: 10px;
+}
+
+#profileHeader h2 {
+  margin: 5px 0 2px 0;
+}
+
+#profileHeader p {
+  margin: 0;
+  font-size: 14px;
+}
+
+#closeProfile {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  font-size: 24px;
+  cursor: pointer;
+  color: white;
+}
+
+/* Wishlist Section */
+#wishlistSection {
+  padding: 15px 20px;
+  background: #f5f5f5;
+}
+
+#wishlistSection h3 {
+  margin-top: 0;
+  color: #004d40;
+}
+
+#wishlistSection ul {
+  list-style-type: none;
+  padding-left: 0;
+}
+
+#wishlistSection li {
+  background: #fff;
+  padding: 10px;
+  margin: 8px 0;
+  border-radius: 8px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+#addWishBtn {
+  width: 100%;
+  padding: 10px;
+  margin-top: 10px;
+  border: none;
+  border-radius: 8px;
+  background-color: #00796b;
+  color: white;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+#addWishBtn:hover {
+  background-color: #004d40;
+}
+
+  </style>
+</head>
+<body>
+  <!-- Hamburger menu -->
+  <button id="menuBtn">☰</button>
+
+  <!-- Sidebar -->
+  <div id="sidebar">
+    <button id="profileBtn">Profile</button>
+  </div>
+
+  <h1>Welcome to Goodlist!</h1>
+
+  <!-- Donation Feed -->
+<div id="feed" style="width: 80%; max-width: 800px; margin: 50px auto 0 auto;">
+  <h2 style="color: #00796b; text-align: center;">Donation Feed</h2>
+
+  <div class="feed-item">
+    <h3>Alex</h3>
+    <p><strong>Needs:</strong> Laptop</p>
+    <p><strong>Reason:</strong> For online school classes</p>
+  </div>
+
+  <div class="feed-item">
+    <h3>Maria</h3>
+    <p><strong>Needs:</strong> Books</p>
+    <p><strong>Reason:</strong> To prepare for exams</p>
+  </div>
+
+  <div class="feed-item">
+    <h3>John</h3>
+    <p><strong>Needs:</strong> Headphones</p>
+    <p><strong>Reason:</strong> For studying in noisy environments</p>
+  </div>
+
+  <div class="feed-item">
+    <h3>Sophia</h3>
+    <p><strong>Needs:</strong> Art Supplies</p>
+    <p><strong>Reason:</strong> For school art projects</p>
+  </div>
+
+  <div class="feed-item">
+    <h3>Aaron</h3>
+    <p><strong>Needs:</strong> Money</p>
+    <p><strong>Reason:</strong> For Tuition</p>
+  </div>
+
+  <div class="feed-item">
+    <h3>David</h3>
+    <p><strong>Needs:</strong> Smartwatch</p>
+    <p><strong>Reason:</strong> To track fitness and health</p>
+  </div>
+</div>
+
+  <!-- Logout button -->
+  <button id="logoutBtn" onclick="logout()">Logout</button>
+
+  <!-- Profile Panel -->
+<div id="profilePanel">
+  <div id="profileHeader">
+    <img id="profilePic" src="Aaron.jpg" alt="Profile Picture">
+    <h2 id="profileName">Dom Kang</h2>
+    <p id="profileEmail">domsydom@example.com</p>
+    <span id="closeProfile">&times;</span>
+  </div>
+
+  <div id="wishlistSection">
+    <h3>Wishlist</h3>
+    <ul id="wishlist">
+      <li><strong>New Laptop:</strong> For school online classes</li>
+      <li><strong>Headphones:</strong> For studying in noisy environments</li>
+      <li><strong>Smartwatch:</strong> To track fitness and health</li>
+    </ul>
+    <button id="addWishBtn">Add Item</button>
+  </div>
+</div>
+
+
+  <script>
+    function logout() {
+      window.location.href = "login.html";
+    }
+
+    const menuBtn = document.getElementById('menuBtn');
+    const sidebar = document.getElementById('sidebar');
+    const profileBtn = document.getElementById('profileBtn');
+    const profilePanel = document.getElementById('profilePanel');
+    const closeProfile = document.getElementById('closeProfile');
+
+    // Sidebar toggle
+    menuBtn.addEventListener('click', () => {
+      if (sidebar.style.width === '250px') {
+        sidebar.style.width = '0';
+      } else {
+        sidebar.style.width = '250px';
+      }
+    });
+
+    // Show profile panel
+    profileBtn.addEventListener('click', () => {
+      profilePanel.style.display = 'block';
+    });
+
+    // Close profile panel
+    closeProfile.addEventListener('click', () => {
+      profilePanel.style.display = 'none';
+    });
+
+    // Close profile panel if clicked outside
+    window.addEventListener('click', (e) => {
+      if(e.target == profilePanel) {
+        profilePanel.style.display = 'none';
+      }
+    });
+    const addWishBtn = document.getElementById('addWishBtn');
+    const wishlist = document.getElementById('wishlist');
+
+    addWishBtn.addEventListener('click', () => {
+    const itemName = prompt("Enter the item name:");
+    if (!itemName) return;
+
+    const reason = prompt("Enter the reason for this item:");
+     if (!reason) return;
+
+     const li = document.createElement('li');
+    li.innerHTML = `<strong>${itemName}:</strong> ${reason}`;
+     wishlist.appendChild(li);
+    });
+
+    
+  </script>
+</body>
+</html>
